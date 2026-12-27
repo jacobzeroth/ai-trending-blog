@@ -212,6 +212,10 @@ textarea {
   background: rgba(212, 175, 55, 0.09);
 }
 
+.nav-cta-short {
+  display: none;
+}
+
 /* ==========================================================================
    Buttons
    ========================================================================== */
@@ -2224,17 +2228,29 @@ a.tag:hover {
 }
 
 @media (max-width: 720px) {
+  .nav .container {
+    padding: 0 14px;
+  }
+
   .nav-inner {
-    height: 66px;
+    height: 64px;
+    gap: 8px;
   }
 
   .brand {
-    font-size: 18px;
+    gap: 8px;
+    font-size: 17px;
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .brand-mark svg {
+    width: 14px;
+    height: 14px;
   }
 
   .nav-links {
@@ -2242,19 +2258,27 @@ a.tag:hover {
   }
 
   .nav-link {
-    padding: 8px 8px;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
+    padding: 8px 7px;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
   }
 
   .nav-links .hide-mobile {
     display: none;
   }
 
+  .nav-cta-full {
+    display: none;
+  }
+
+  .nav-cta-short {
+    display: inline;
+  }
+
   .nav-links .btn-sm {
-    padding: 9px 13px;
-    font-size: 11px;
-    margin-left: 4px !important;
+    padding: 8px 12px;
+    font-size: 10.5px;
+    margin-left: 2px !important;
   }
 
   .hero {

@@ -33,10 +33,11 @@ export default function Navbar() {
           </Link>
           <Link
             href="/submit"
-            className="btn btn-primary btn-sm"
+            className="btn btn-primary btn-sm nav-cta"
             style={{ marginLeft: 8 }}
           >
-            + Submit Video
+            <span className="nav-cta-full">+ Submit Video</span>
+            <span className="nav-cta-short">+ Submit</span>
           </Link>
         </nav>
       </div>
