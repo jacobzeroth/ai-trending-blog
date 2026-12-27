@@ -95,12 +95,12 @@ export function isValidUrl(url: string): boolean {
  * Pick a deterministic gradient for a title (used when there is no thumbnail).
  */
 const GRADIENTS = [
-  "linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%)",
-  "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
-  "linear-gradient(135deg, #0f766e 0%, #22d3ee 100%)",
-  "linear-gradient(135deg, #1d4ed8 0%, #8b5cf6 100%)",
-  "linear-gradient(135deg, #0e7490 0%, #2563eb 100%)",
-  "linear-gradient(135deg, #4338ca 0%, #0ea5e9 100%)",
+  "linear-gradient(135deg, #16224a 0%, #0e5e63 100%)",
+  "linear-gradient(135deg, #2a1745 0%, #6b2347 100%)",
+  "linear-gradient(135deg, #0e3433 0%, #0c5f78 100%)",
+  "linear-gradient(135deg, #1b1746 0%, #45207a 100%)",
+  "linear-gradient(135deg, #33240c 0%, #8a6915 100%)",
+  "linear-gradient(135deg, #0b1f3f 0%, #1c3f9e 100%)",
 ];
 
 export function gradientFor(text: string): string {
