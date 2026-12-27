@@ -7,7 +7,12 @@ import StepsGuide from "@/components/StepsGuide";
 import { getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { getGuide } from "@/lib/guides";
 import { resolveTools } from "@/lib/tools";
-import { formatDate, getDomain, getYouTubeId } from "@/lib/utils";
+import {
+  formatDate,
+  getDomain,
+  getInstagramEmbedUrl,
+  getYouTubeId,
+} from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +56,7 @@ export default async function PostPage({ params }: PageProps) {
 
   const related = await getRelatedPosts(post, 3);
   const youtubeId = getYouTubeId(post.video_url);
+  const instagramEmbed = getInstagramEmbedUrl(post.video_url);
   const domain = getDomain(post.video_url);
   const guide = getGuide(post);
   const tools = resolveTools(guide.tools);
@@ -128,6 +134,9 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         )}
 
+        {/* Reserved Google AdSense space — top leaderboard, kept above the video */}
+        <AdSlot variant="leaderboard" />
+
         {youtubeId ? (
           <div className="video-frame">
             <iframe
@@ -136,6 +145,19 @@ export default async function PostPage({ params }: PageProps) {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
               loading="lazy"
+            />
+          </div>
+        ) : instagramEmbed ? (
+          <div className="ig-frame">
+            <iframe
+              src={instagramEmbed}
+              title={post.title}
+              className="ig-embed"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              scrolling="no"
+              frameBorder={0}
             />
           </div>
         ) : (
@@ -167,7 +189,7 @@ export default async function PostPage({ params }: PageProps) {
           <p>{post.description}</p>
         </div>
 
-        {youtubeId && (
+        {(youtubeId || instagramEmbed) && (
           <div className="article-actions">
             <a
               href={post.video_url}
@@ -180,7 +202,8 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         )}
 
-        <AdSlot minHeight={120} />
+        {/* Reserved Google AdSense space — bottom of article, before Related */}
+        <AdSlot variant="rectangle" />
       </article>
 
       {related.length > 0 && (

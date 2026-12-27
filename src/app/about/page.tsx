@@ -17,16 +17,19 @@ export default function AboutPage() {
 
       <div className="prose" style={{ marginTop: 16 }}>
         <p>
-          AI TrendBlog is a community-powered feed of the most interesting,
-          funny and useful AI-generated videos on the internet. Every day, new
-          tools and models make it easier than ever to create stunning videos —
+          AI TrendBlog is a curated feed of the most viral AI-made videos on
+          YouTube and Instagram. Every day, new tools and models make it easier
+          than ever to create stunning films, reels, music videos and memes —
           our job is to surface the best of them, and to show you exactly how
           to make them yourself.
         </p>
 
         <h2>What you&apos;ll find here</h2>
         <ul>
-          <li>Trending AI-generated videos, hand-picked and community-submitted</li>
+          <li>
+            Trending AI-generated YouTube videos and Instagram Reels, hand-picked
+            and community-submitted
+          </li>
           <li>
             A gold <strong>Steps</strong> button under every video with the full
             making-of guide: a <strong>free method</strong> (without money) and

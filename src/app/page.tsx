@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
 import PostCard from "@/components/PostCard";
@@ -11,7 +11,7 @@ import { getYouTubeId } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-const FEATURED_SLUG = "huss-huss-huss-free-method-r5t6y";
+const FEATURED_SLUG = "world-cup-2026-ai-football-movie";
 
 export default async function HomePage() {
   const [posts, tags] = await Promise.all([getPosts(), getTagsWithCounts()]);
@@ -32,6 +32,7 @@ export default async function HomePage() {
     posts[0];
   const featuredYoutubeId = featured ? getYouTubeId(featured.video_url) : null;
   const featuredGuide = featured ? getGuide(featured) : null;
+  const hasFeatured = Boolean(featured && featuredYoutubeId && featuredGuide);
 
   return (
     <>
@@ -64,9 +65,9 @@ export default async function HomePage() {
             <span className="grad-text">the art of going viral</span>
           </h1>
           <p className="hero-lead">
-            The most-watched AI films and memes, curated daily — and every
-            single one comes with a step-by-step guide to make it yourself,
-            free or pro.
+            The most-watched AI films, reels and memes from YouTube and
+            Instagram, curated daily — and every single one comes with a
+            step-by-step guide to make it yourself, free or pro.
           </p>
           <div className="hero-cta">
             <Link href="#featured" className="btn btn-primary">
@@ -92,6 +93,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Reserved Google AdSense space — top leaderboard */}
+      <div className="container promo-top">
+        <AdSlot variant="leaderboard" />
+      </div>
 
       {featured && featuredYoutubeId && featuredGuide && (
         <section className="section" id="featured" style={{ paddingBottom: 16 }}>
@@ -156,9 +162,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      <div className="container">
-        <AdSlot minHeight={90} />
-      </div>
+      {hasFeatured && (
+        <div className="container">
+          <AdSlot variant="leaderboard" />
+        </div>
+      )}
 
       <section className="section" id="latest" style={{ paddingTop: 36 }}>
         <div className="container">
@@ -174,8 +182,9 @@ export default async function HomePage() {
               <div className="eyebrow">Fresh finds</div>
               <h2>Latest trending AI videos</h2>
               <p>
-                Hand-picked and community-submitted. Every post opens with the
-                video and its complete making-of guide.
+                Hand-picked from YouTube and Instagram, plus community
+                submissions. Every post opens with the video and its complete
+                making-of guide.
               </p>
             </div>
             <Link href="/categories" className="read-link">
@@ -196,8 +205,16 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="grid-posts">
-              {posts.map((post) => (
-                <PostCard key={post.id} post={post} />
+              {posts.map((post, index) => (
+                <Fragment key={post.id}>
+                  <PostCard post={post} />
+                  {/* Reserved Google AdSense space — in-feed after 6th video */}
+                  {index === 5 && posts.length > 6 && (
+                    <div className="promo-row">
+                      <AdSlot variant="infeed" />
+                    </div>
+                  )}
+                </Fragment>
               ))}
             </div>
           )}
@@ -254,6 +271,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Reserved Google AdSense space — bottom leaderboard */}
+      <div className="container promo-bottom">
+        <AdSlot variant="leaderboard" />
+      </div>
     </>
   );
 }

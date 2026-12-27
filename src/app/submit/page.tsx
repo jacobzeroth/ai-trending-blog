@@ -146,12 +146,12 @@ export default function SubmitPage() {
               type="url"
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=..."
+              placeholder="https://www.youtube.com/watch?v=... or https://www.instagram.com/reel/..."
               required
             />
             <div className="hint">
-              YouTube links are embedded automatically. Other links open in a new
-              tab.
+              YouTube and Instagram Reel links are embedded automatically.
+              Other links open in a new tab.
             </div>
           </div>
 

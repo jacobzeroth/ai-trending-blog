@@ -9,7 +9,7 @@ const SITE_URL = "https://ai-trending-blog.vercel.app";
 const SITE_NAME = "AI TrendBlog";
 const DEFAULT_TITLE = "AI TrendBlog — Trending AI Videos, Daily";
 const DEFAULT_DESCRIPTION =
-  "Discover the most trending AI-generated videos, tools and step-by-step guides. Learn how to make each viral video yourself — free or with paid tools.";
+  "Discover the most trending AI-generated videos from YouTube and Instagram — with step-by-step guides showing how to make each one, free or with paid tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,14 +22,16 @@ export const metadata: Metadata = {
   keywords: [
     "AI videos",
     "trending AI videos",
-    "AI video generator",
-    "how to make AI video",
-    "huss huss huss",
-    "AI tools",
-    "CapCut",
-    "Higgsfield",
-    "Veo",
+    "viral AI videos",
+    "AI reels",
+    "Instagram AI videos",
+    "YouTube AI videos",
+    "Sora",
+    "Veo 3",
     "Kling AI",
+    "Higgsfield",
+    "how to make AI video",
+    "AI video generator",
   ],
   openGraph: {
     title: DEFAULT_TITLE,

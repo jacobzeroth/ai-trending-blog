@@ -8,12 +8,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Categories",
   description:
-    "Browse AI trending videos by category and tag — from huss huss huss memes to cinematic AI short films.",
+    "Browse trending AI videos by category and tag — YouTube AI films, Instagram Reels, AI music videos and Sora-style memes.",
   alternates: { canonical: "https://ai-trending-blog.vercel.app/categories" },
   openGraph: {
     title: "Categories | AI TrendBlog",
     description:
-      "Browse AI trending videos by category and tag — memes, short films, tutorials and AI tools.",
+      "Browse trending AI videos by category and tag — YouTube AI films, Instagram Reels, AI music videos and memes.",
     type: "website",
     url: "https://ai-trending-blog.vercel.app/categories",
   },
@@ -33,7 +33,8 @@ export default async function CategoriesPage() {
         </p>
       </div>
 
-      <AdSlot minHeight={90} />
+      {/* Reserved Google AdSense space — only show when categories exist */}
+      {tags.length > 0 && <AdSlot variant="leaderboard" />}
 
       <section className="section" style={{ paddingTop: 8 }}>
         {tags.length === 0 ? (

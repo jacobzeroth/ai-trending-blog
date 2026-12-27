@@ -45,7 +45,8 @@ export default async function TagPage({ params }: PageProps) {
         </p>
       </div>
 
-      <AdSlot minHeight={90} />
+      {/* Reserved Google AdSense space — only show when this tag has videos */}
+      {posts.length > 0 && <AdSlot variant="leaderboard" />}
 
       <section className="section" style={{ paddingTop: 8 }}>
         {posts.length === 0 ? (
@@ -72,6 +73,13 @@ export default async function TagPage({ params }: PageProps) {
             Home
           </Link>
         </div>
+
+        {/* Reserved Google AdSense space — bottom leaderboard on fuller tag pages */}
+        {posts.length >= 4 && (
+          <div className="promo-bottom">
+            <AdSlot variant="leaderboard" />
+          </div>
+        )}
       </section>
     </div>
   );

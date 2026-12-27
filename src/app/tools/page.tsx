@@ -30,7 +30,8 @@ export default function ToolsPage() {
         </p>
       </div>
 
-      <AdSlot minHeight={90} />
+      {/* Reserved Google AdSense space — top leaderboard */}
+      <AdSlot variant="leaderboard" />
 
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="tool-grid">
@@ -44,6 +45,11 @@ export default function ToolsPage() {
           no extra cost to you.{" "}
           <Link href="/submit">Made something with these? Submit it →</Link>
         </p>
+
+        {/* Reserved Google AdSense space — bottom leaderboard */}
+        <div className="promo-bottom">
+          <AdSlot variant="leaderboard" />
+        </div>
       </section>
     </div>
   );

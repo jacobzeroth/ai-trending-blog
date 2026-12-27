@@ -19,9 +19,9 @@ export default function Footer() {
             </span>
           </Link>
           <p>
-            Your daily digest of the most-watched AI-generated videos on the
-            internet — with step-by-step guides showing exactly how to make
-            each one, free or pro.
+            Your daily digest of the most-watched AI-generated videos on
+            YouTube and Instagram — with step-by-step guides showing exactly
+            how to make each one, free or pro.
           </p>
         </div>
 

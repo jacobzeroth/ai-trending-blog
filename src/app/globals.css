@@ -556,41 +556,81 @@ textarea {
 }
 
 /* ==========================================================================
-   Ads
+   Ads — reserved Google AdSense space
    ========================================================================== */
-.ad-wrap {
+.promo-wrap {
   margin: 32px auto;
   width: 100%;
 }
 
-.ad-label {
+.promo-slot {
+  width: 100%;
+}
+
+.promo-wrap ins,
+.promo-box ins {
+  display: block;
+  width: 100%;
+}
+
+.promo-label {
   text-align: center;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: #9aa4b5;
   margin-bottom: 10px;
 }
 
-.ad-box {
-  border: 1px dashed rgba(212, 175, 55, 0.28);
+.promo-box {
+  border: 1px dashed rgba(212, 175, 55, 0.3);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
-  min-height: 110px;
+  background:
+    radial-gradient(
+      420px 110px at 50% 0%,
+      rgba(212, 175, 55, 0.08),
+      transparent 70%
+    ),
+    rgba(255, 255, 255, 0.02);
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding: 16px 18px;
   text-align: center;
   color: var(--ink-faint);
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.02em;
 }
 
-.ad-box ins,
-.ad-wrap ins {
-  display: block;
+/* Context helpers */
+.promo-top .promo-wrap {
+  margin: 28px auto 8px;
+}
+
+.promo-row {
+  grid-column: 1 / -1;
   width: 100%;
+}
+
+.promo-row .promo-wrap {
+  margin: 0 auto;
+}
+
+.promo-row .promo-label {
+  margin-bottom: 8px;
+}
+
+.promo-bottom .promo-wrap {
+  margin: 8px auto 0;
+}
+
+.article-wrap > .promo-wrap {
+  margin: 36px auto;
+}
+
+/* Ad slot directly inside the article flow, separated from buttons/Steps */
+.promo-slot--article {
+  margin: 34px auto;
 }
 
 /* ==========================================================================
@@ -712,6 +752,73 @@ textarea {
   color: #140d02;
   background: linear-gradient(135deg, #fbe9a6, #d4af37);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* Instagram Reels: full vertical cover centered over a blurred copy */
+.card-media-backdrop {
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.25) brightness(0.48);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.card-media img.card-media-portrait {
+  position: relative;
+  z-index: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55)) saturate(1.05);
+}
+
+.card:hover .card-media img.card-media-portrait {
+  transform: scale(1.05);
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55)) saturate(1.12);
+}
+
+/* Platform badge on the card cover */
+.card-platform {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(7, 11, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.card-platform svg {
+  flex-shrink: 0;
+}
+
+.card-platform--youtube {
+  color: #ffe3e3;
+  border-color: rgba(255, 84, 84, 0.55);
+  background: rgba(58, 8, 8, 0.78);
+}
+
+.card-platform--instagram {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(81, 91, 212, 0.94),
+    rgba(193, 53, 132, 0.94) 55%,
+    rgba(247, 119, 55, 0.94)
+  );
 }
 
 .card-body {
@@ -1008,6 +1115,38 @@ a.tag:hover {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
+}
+
+/* Instagram Reel embed — vertical 9:16 card, centered in a gold-lit frame */
+.ig-frame {
+  display: flex;
+  justify-content: center;
+  padding: 18px 14px;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: radial-gradient(
+      520px 280px at 50% 0%,
+      rgba(212, 175, 55, 0.14),
+      transparent 72%
+    ),
+    radial-gradient(
+      420px 320px at 100% 100%,
+      rgba(225, 48, 108, 0.12),
+      transparent 70%
+    ),
+    #05070c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.ig-embed {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: 730px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
 }
 
 .watch-card {
@@ -2317,6 +2456,26 @@ a.tag:hover {
     padding: 30px 18px 8px;
   }
 
+  .promo-wrap {
+    margin: 26px auto;
+  }
+
+  .promo-top .promo-wrap {
+    margin: 22px auto 6px;
+  }
+
+  .promo-row .promo-wrap {
+    margin: 0 auto;
+  }
+
+  .promo-bottom .promo-wrap {
+    margin: 4px auto 0;
+  }
+
+  .article-wrap > .promo-wrap {
+    margin: 30px auto;
+  }
+
   .featured-frame {
     padding: 14px;
     border-radius: 24px;
@@ -2343,8 +2502,12 @@ a.tag:hover {
   }
 
   .steps-cta-sub {
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.4;
   }
 
   .steps-cta-arrow {
@@ -2411,6 +2574,18 @@ a.tag:hover {
 
   .watch-card {
     padding: 22px;
+  }
+
+  .ig-frame {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .ig-embed {
+    height: auto;
+    aspect-ratio: 332 / 634;
+    min-height: 560px;
+    max-height: 730px;
   }
 }
 

@@ -1,0 +1,31 @@
+import type { Guide } from "../guide-types";
+
+const guide: Guide = {
+  tools: ["veo", "kling", "elevenlabs", "suno", "midjourney", "topaz", "davinci"],
+  free: [
+    "Outline the 61-minute cut — Use ChatGPT or Claude free tier to break the film into five acts: ambush (0 to 10 min), waking injured behind enemy lines (10 to 22), drone cat-and-mouse (22 to 35), infection and trauma fever (35 to 48), final escape (48 to 61), with a cliffhanger beat every 8 to 10 minutes to line up with YouTube chapter markers.",
+    "Lock Elias Vance's look — Generate a free character sheet in Leonardo AI or Nano Banana (Gemini) showing Corporal Elias Vance front-on, in profile and in three-quarter view: late 30s, gaunt dirt-streaked face, torn olive combat uniform, bloodied brow and one visible dog tag, then paste that exact description into every prompt.",
+    "Write the full shot list — Ask Claude free tier for a 300-shot list at roughly 5 seconds per shot, tagging each entry with act, location (foggy pine ridge, burned convoy, drone-lit trench, abandoned farmhouse), camera move, and whether it is a Veo hero shot or a filler cutaway.",
+    "Build fog-soaked keyframes — Use Leonardo AI daily free tokens or Nano Banana to create 40 to 60 hero frames with one locked style prompt: “fog-soaked battlefield, cold desaturated teal and ash grey palette, 4K war epic, anamorphic lens, drifting smoke and wet mud”.",
+    "Generate free motion clips — Animate those keyframes in Kling AI, Hailuo AI or Luma Dream Machine free daily credits, one image-to-video clip per frame, using motion prompts like “slow handheld push through fog, soldier limps forward, embers drift” and keeping each clip around 5 seconds.",
+    "Stage the ambush opener — For the first two minutes, chain 10 to 12 free clips: a misty patrol walking, muzzle flash blooming in the fog, Vance thrown into a ditch, ringing silence, a slow tilt down to his bloodied face, then a hard cut to the title card over a rising drone hum.",
+    "Capture drone POV shots — Spend Kling or Luma free credits on keyframes of a quadcopter war drone with a thermal glow and sweeping searchlight, prompt “FPV drone descending through fog, scanning a trench line, lens flare”, and cut these between ground shots whenever Vance hears rotors.",
+    "Voice Elias and narration — Build raspy inner monologue and radio chatter with ElevenLabs free tier using a strained narrator voice for lines like “The infection is spreading. Keep moving.”, then add whispered fever voice-overs buried under the trauma flashbacks in Act 4.",
+    "Layer free war sound design — Pull free gunfire, distant artillery, drone buzz, wet footsteps and fog wind ambience from Pixabay or Freesound, stack a low heartbeat under the fever scenes, and reuse one high tinnitus ring every time Vance's trauma triggers.",
+    "Assemble, grade and launch — Cut everything in CapCut free with 2 to 4 second cuts inside action and longer fog holds for tension, place chapter markers at each act break, apply a teal-and-ash LUT with film grain, make a spoiler-free thumbnail of Vance half-lit in fog, upload the 1080p film to YouTube, then post a 60-second vertical ambush teaser to Shorts.",
+  ],
+  paid: [
+    "Subscribe to Google Flow and Veo 3.1 — Run the paid Flow plan for Veo 3.1 with native audio and longer clips, and spend your hero budget on the 25 to 30 shots that carry the film: the fog ambush, the first drone flyover, the fever hallucination and the final sprint to the evac chopper.",
+    "Lock characters in Midjourney — Build a paid Midjourney character sheet for Corporal Elias Vance plus two supporting faces (the squad medic in flashback, the enemy patrol captain) with consistent torn olive uniform and grime, then attach image references to every Veo 3.1 prompt so his face never drifts across 61 minutes.",
+    "Render hero shots in Veo 3.1 — Generate 8 to 10 second clips in Google Flow with combined visual and audio prompts like “handheld camera follows a limping soldier through dense fog, distant gunfire, 35mm anamorphic, 4K”, letting Veo's native audio carry radio lines, footsteps and drone whine.",
+    "Animate action with pro models — Use Kling Pro image-to-video for the ambush muzzle-flash shots, Higgsfield camera presets for locked dolly and crane moves over the fog-soaked ridge, and Runway Gen-4 references for the drone POV chase sequences where motion consistency matters most.",
+    "Clone voices in ElevenLabs Creator — Create custom voices for Elias Vance's strained inner monologue, the squad radio chatter in the ambush flashback and the enemy patrol calls, then duck them under Veo's built-in gunfire and wind so every line stays intelligible through the fever scenes.",
+    "Score the film in Suno Pro — Generate an original score in Suno Pro with stems: a low brass and taiko main theme, an anxious pulsing module for the surveillance scenes, a dissonant string fever cue for the infection sequence and a hopeful brass swell for the final evacuation, then sync each stem to the act breaks.",
+    "Build the war soundscape — Layer licensed war SFX and Veo-generated foley in a DAW: quadcopter rotor whine that rises in pitch right before an attack, muffled heartbeat and tinnitus during trauma beats, squelching mud, distant artillery and a foghorn-like bass pad under the establishing shots.",
+    "Upscale to crisp 4K with Topaz — Run every Veo, Kling and Runway clip through Topaz Video AI for 4K upscaling, detail recovery and frame interpolation, which clears compression noise out of the fog and keeps the drone footage sharp on large screens.",
+    "Finish the mix in DaVinci Resolve Studio — Assemble the 61-minute timeline in DaVinci Resolve Studio with chapter markers, a cold teal-and-ash grade, film halation and grain, dialogue normalized to broadcast loudness, and a 5.1 mix where gunfire hits the surrounds while drone hum circles the stereo field.",
+    "Launch with a tested thumbnail — Make two Midjourney thumbnail options (Vance's face half-lit under a drone searchlight, and a wide shot of the fog ambush) with bold title text, schedule the 61-minute upload with act-based chapters, run a 48-hour click-through A/B test, then cut vertical Shorts from the drone POV shots.",
+  ],
+};
+
+export default guide;

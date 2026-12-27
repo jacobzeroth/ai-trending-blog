@@ -1,3 +1,5 @@
+import { INSTAGRAM_THUMBNAILS } from "./curation";
+
 /**
  * Turn a title into a URL-friendly slug.
  */
@@ -44,12 +46,78 @@ export function getYouTubeId(url: string): string | null {
   }
 }
 
+const IG_HOSTS = new Set([
+  "instagram.com",
+  "www.instagram.com",
+  "m.instagram.com",
+  "instagr.am",
+]);
+
 /**
- * Thumbnail URL for a post's video (YouTube thumbnail when possible).
+ * Extract an Instagram shortcode from public reel / p / tv URLs, including
+ * user-scoped forms (/<username>/reel/<code>/).
  */
-export function getVideoThumbnail(videoUrl: string): string | null {
+export function getInstagramCode(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    if (!IG_HOSTS.has(u.hostname.toLowerCase())) return null;
+    const match = u.pathname.match(
+      /^\/(?:[A-Za-z0-9._]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]{5,20})(?:\/|$)/
+    );
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+export type VideoPlatform = "youtube" | "instagram" | "other";
+
+export function getVideoPlatform(url: string): VideoPlatform {
+  if (getYouTubeId(url)) return "youtube";
+  if (getInstagramCode(url)) return "instagram";
+  return "other";
+}
+
+export function getPlatformLabel(url: string): string {
+  const platform = getVideoPlatform(url);
+  if (platform === "youtube") return "YouTube";
+  if (platform === "instagram") return "Instagram Reel";
+  return "External video";
+}
+
+/**
+ * Embed URL for an Instagram Reel / post (official embed page, no script needed).
+ * Regular posts use /p/<code>/embed/; everything else uses /reel/<code>/embed/.
+ */
+export function getInstagramEmbedUrl(url: string): string | null {
+  const code = getInstagramCode(url);
+  if (!code) return null;
+  let pathname = "";
+  try {
+    pathname = new URL(url).pathname;
+  } catch {
+    return null;
+  }
+  const isFeedPost = /^\/(?:[^/]+\/)?(?:p|tv)\//.test(pathname);
+  return isFeedPost
+    ? `https://www.instagram.com/p/${code}/embed/`
+    : `https://www.instagram.com/reel/${code}/embed/`;
+}
+
+/**
+ * Thumbnail URL for a post's video (YouTube thumbnail, or the locally cached
+ * Instagram Reel cover when a slug is provided).
+ */
+export function getVideoThumbnail(
+  videoUrl: string,
+  slug?: string | null
+): string | null {
   const id = getYouTubeId(videoUrl);
   if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  if (slug && getInstagramCode(videoUrl)) {
+    return INSTAGRAM_THUMBNAILS[slug] ?? null;
+  }
   return null;
 }
 

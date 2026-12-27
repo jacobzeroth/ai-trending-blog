@@ -1,7 +1,12 @@
 import { getSupabase, isSupabaseConfigured } from "./supabase";
+import { isLegacySlug } from "./curation";
 import type { Post, TagCount } from "./types";
 
 const TABLE = "blog_posts";
+
+function visiblePosts(rows: Post[] | null | undefined): Post[] {
+  return (rows ?? []).filter((row) => !isLegacySlug(row.slug));
+}
 
 export async function getPosts(): Promise<Post[]> {
   if (!isSupabaseConfigured) return [];
@@ -13,11 +18,11 @@ export async function getPosts(): Promise<Post[]> {
     console.error("getPosts error:", error.message);
     return [];
   }
-  return (data ?? []) as Post[];
+  return visiblePosts(data as Post[]);
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  if (!isSupabaseConfigured) return null;
+  if (!isSupabaseConfigured || isLegacySlug(slug)) return null;
   const { data, error } = await getSupabase()
     .from(TABLE)
     .select("*")
@@ -41,7 +46,7 @@ export async function getPostsByTag(tag: string): Promise<Post[]> {
     console.error("getPostsByTag error:", error.message);
     return [];
   }
-  return (data ?? []) as Post[];
+  return visiblePosts(data as Post[]);
 }
 
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
@@ -52,20 +57,21 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
     .overlaps("tags", post.tags)
     .neq("id", post.id)
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .limit(limit + 6);
   if (error) return [];
-  return (data ?? []) as Post[];
+  return visiblePosts(data as Post[]).slice(0, limit);
 }
 
 export async function getTagsWithCounts(): Promise<TagCount[]> {
   if (!isSupabaseConfigured) return [];
-  const { data, error } = await getSupabase().from(TABLE).select("tags");
+  const { data, error } = await getSupabase().from(TABLE).select("tags, slug");
   if (error) {
     console.error("getTagsWithCounts error:", error.message);
     return [];
   }
   const counts = new Map<string, number>();
-  for (const row of (data ?? []) as { tags: string[] | null }[]) {
+  for (const row of (data ?? []) as { tags: string[] | null; slug: string | null }[]) {
+    if (isLegacySlug(row.slug)) continue;
     for (const tag of row.tags ?? []) {
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
