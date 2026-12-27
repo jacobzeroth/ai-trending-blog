@@ -7,7 +7,16 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Categories",
-  description: "Browse AI trending videos by category and tag.",
+  description:
+    "Browse AI trending videos by category and tag — from huss huss huss memes to cinematic AI short films.",
+  alternates: { canonical: "https://ai-trending-blog.vercel.app/categories" },
+  openGraph: {
+    title: "Categories | AI TrendBlog",
+    description:
+      "Browse AI trending videos by category and tag — memes, short films, tutorials and AI tools.",
+    type: "website",
+    url: "https://ai-trending-blog.vercel.app/categories",
+  },
 };
 
 export default async function CategoriesPage() {
@@ -17,9 +26,10 @@ export default async function CategoriesPage() {
     <div className="container">
       <div className="page-head">
         <div className="eyebrow">Explore</div>
-        <h1>Categories &amp; tags</h1>
+        <h1>Categories</h1>
         <p>
-          Every topic covered on AI TrendBlog. {tags.length > 0 && `${tags.length} categories and counting.`}
+          Every tag on AI TrendBlog, ranked by how many videos it contains.
+          Pick a lane and dive in.
         </p>
       </div>
 
@@ -29,33 +39,26 @@ export default async function CategoriesPage() {
         {tags.length === 0 ? (
           <div className="empty">
             <h3>No categories yet</h3>
-            <p>Categories appear automatically when videos are submitted with tags.</p>
+            <p>Categories appear automatically as videos are published.</p>
             <Link href="/submit" className="btn btn-primary">
-              Submit a video
+              Submit the first video
             </Link>
           </div>
         ) : (
-          <>
-            <div className="tag-grid">
-              {tags.map((tag) => (
-                <Link
-                  key={tag.name}
-                  href={`/tag/${encodeURIComponent(tag.name)}`}
-                  className="tag-card"
-                >
-                  <strong>#{tag.name}</strong>
-                  <span>
-                    {tag.count} {tag.count === 1 ? "video" : "videos"}
-                  </span>
-                </Link>
-              ))}
-            </div>
-            <div style={{ marginTop: 28 }}>
-              <Link href="/" className="read-link">
-                ← Back to all videos
+          <div className="tag-grid">
+            {tags.map((tag) => (
+              <Link
+                key={tag.name}
+                href={`/tag/${encodeURIComponent(tag.name)}`}
+                className="tag-card"
+              >
+                <strong>{tag.name}</strong>
+                <span>
+                  {tag.count} {tag.count === 1 ? "video" : "videos"}
+                </span>
               </Link>
-            </div>
-          </>
+            ))}
+          </div>
         )}
       </section>
     </div>

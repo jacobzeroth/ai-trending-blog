@@ -18,21 +18,13 @@ export default function PostCard({ post }: { post: Post }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={thumb} alt="" loading="lazy" />
         ) : (
-          <span
-            aria-hidden="true"
-            style={{
-              fontFamily: "var(--font-head)",
-              fontSize: 44,
-              fontWeight: 700,
-              color: "rgba(255,255,255,0.92)",
-              textShadow: "0 4px 20px rgba(0,0,0,0.25)",
-            }}
-          >
+          <span className="card-media-letter" aria-hidden="true">
             {post.title.slice(0, 1).toUpperCase()}
           </span>
         )}
+        <span className="card-ribbon">✦ Free + Pro steps</span>
         <span className="card-play" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M8 5.5v13l11-6.5L8 5.5Z" fill="currentColor" />
           </svg>
         </span>
@@ -42,8 +34,12 @@ export default function PostCard({ post }: { post: Post }) {
         {tags.length > 0 && (
           <div className="card-tags">
             {tags.slice(0, 3).map((tag) => (
-              <Link key={tag} href={`/tag/${encodeURIComponent(tag)}`} className="tag">
-                {tag}
+              <Link
+                key={tag}
+                href={`/tag/${encodeURIComponent(tag)}`}
+                className="tag"
+              >
+                #{tag}
               </Link>
             ))}
           </div>
@@ -60,7 +56,7 @@ export default function PostCard({ post }: { post: Post }) {
             {formatDate(post.created_at)} · {getDomain(post.video_url)}
           </span>
           <Link href={`/post/${post.slug}`} className="read-link">
-            Watch →
+            Watch + Steps →
           </Link>
         </div>
       </div>

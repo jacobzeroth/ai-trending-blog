@@ -16,6 +16,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `#${decoded} AI Videos`,
     description: `Trending AI videos tagged ${decoded} on AI TrendBlog.`,
+    openGraph: {
+      title: `#${decoded} AI Videos`,
+      description: `Trending AI videos tagged ${decoded} on AI TrendBlog.`,
+      type: "website",
+      url: `https://ai-trending-blog.vercel.app/tag/${encodeURIComponent(decoded)}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
   };
 }
 

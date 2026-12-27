@@ -3,10 +3,15 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import PostCard from "@/components/PostCard";
+import StepsGuide from "@/components/StepsGuide";
 import { getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { getGuide } from "@/lib/guides";
+import { resolveTools } from "@/lib/tools";
 import { formatDate, getDomain, getYouTubeId } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+const SITE_URL = "https://ai-trending-blog.vercel.app";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -16,9 +21,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Post not found" };
+
+  const url = `${SITE_URL}/post/${post.slug}`;
+  const image = `${SITE_URL}/og-image.png`;
   return {
     title: post.title,
     description: post.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      type: "article",
+      images: [{ url: image, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [image],
+    },
   };
 }
 
@@ -30,10 +52,40 @@ export default async function PostPage({ params }: PageProps) {
   const related = await getRelatedPosts(post, 3);
   const youtubeId = getYouTubeId(post.video_url);
   const domain = getDomain(post.video_url);
+  const guide = getGuide(post);
+  const tools = resolveTools(guide.tools);
+
+  const howToJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to make: ${post.title}`,
+    description: post.description,
+    step: [
+      ...guide.free.map((text, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: `Free method — step ${i + 1}`,
+        text,
+      })),
+      ...guide.paid.map((text, i) => ({
+        "@type": "HowToStep",
+        position: guide.free.length + i + 1,
+        name: `Pro method — step ${i + 1}`,
+        text,
+      })),
+    ],
+  };
 
   return (
     <>
-      <div className="article-wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(howToJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <article className="article-wrap">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>
@@ -52,20 +104,24 @@ export default async function PostPage({ params }: PageProps) {
 
         <div className="article-meta">
           <span>{formatDate(post.created_at)}</span>
-          <span className="dot" />
+          <span className="dot" aria-hidden="true" />
           <span>Source: {domain}</span>
           {post.author ? (
             <>
-              <span className="dot" />
+              <span className="dot" aria-hidden="true" />
               <span>Shared by {post.author}</span>
             </>
           ) : null}
         </div>
 
         {post.tags.length > 0 && (
-          <div className="card-tags" style={{ marginBottom: 22 }}>
+          <div className="article-tags">
             {post.tags.map((tag) => (
-              <Link key={tag} href={`/tag/${encodeURIComponent(tag)}`} className="tag">
+              <Link
+                key={tag}
+                href={`/tag/${encodeURIComponent(tag)}`}
+                className="tag"
+              >
                 #{tag}
               </Link>
             ))}
@@ -99,12 +155,20 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         )}
 
+        {/* Gold "Steps" button — reveals the full free + paid step-by-step guide */}
+        <StepsGuide
+          title={post.title}
+          freeSteps={guide.free}
+          paidSteps={guide.paid}
+          tools={tools}
+        />
+
         <div className="prose">
           <p>{post.description}</p>
         </div>
 
         {youtubeId && (
-          <div style={{ marginTop: 24 }}>
+          <div className="article-actions">
             <a
               href={post.video_url}
               target="_blank"
@@ -117,7 +181,7 @@ export default async function PostPage({ params }: PageProps) {
         )}
 
         <AdSlot minHeight={120} />
-      </div>
+      </article>
 
       {related.length > 0 && (
         <section className="section">

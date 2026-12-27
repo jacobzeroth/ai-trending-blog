@@ -1,69 +1,166 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
 import PostCard from "@/components/PostCard";
+import StepsGuide from "@/components/StepsGuide";
 import { getPosts, getTagsWithCounts } from "@/lib/posts";
+import { getGuide } from "@/lib/guides";
+import { resolveTools } from "@/lib/tools";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { getYouTubeId } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+const FEATURED_SLUG = "huss-huss-huss-free-method-r5t6y";
 
 export default async function HomePage() {
   const [posts, tags] = await Promise.all([getPosts(), getTagsWithCounts()]);
   const configured = isSupabaseConfigured;
 
+  // Floating gold "swarm" particles for the hero
+  const swarm = Array.from({ length: 24 }, (_, i) => ({
+    x: (i * 47 + 9) % 100,
+    size: 4 + ((i * 7) % 10),
+    dur: 13 + ((i * 5) % 11),
+    delay: -((i * 3.7) % 17),
+    drift: (i % 2 === 0 ? 1 : -1) * (24 + ((i * 13) % 80)),
+  }));
+
+  const featured =
+    posts.find((p) => p.slug === FEATURED_SLUG && getYouTubeId(p.video_url)) ??
+    posts.find((p) => getYouTubeId(p.video_url)) ??
+    posts[0];
+  const featuredYoutubeId = featured ? getYouTubeId(featured.video_url) : null;
+  const featuredGuide = featured ? getGuide(featured) : null;
+
   return (
     <>
       <section className="hero">
-        <div className="hero-inner">
-          <span className="hero-badge">
+        <div className="swarm" aria-hidden="true">
+          {swarm.map((dot, i) => (
             <span
-              style={{
-                width: 7,
-                height: 7,
-                borderRadius: 99,
-                background: "#10b981",
-                display: "inline-block",
-              }}
+              key={i}
+              className="swarm-dot"
+              style={
+                {
+                  "--x": `${dot.x}%`,
+                  "--s": `${dot.size}px`,
+                  "--dur": `${dot.dur}s`,
+                  "--delay": `${dot.delay}s`,
+                  "--drift": `${dot.drift}px`,
+                } as CSSProperties
+              }
             />
-            Updated daily by the community
+          ))}
+        </div>
+
+        <div className="hero-inner">
+          <span className="hero-kicker">
+            <span className="hero-kicker-dot" aria-hidden="true" />
+            The luxury index of viral AI video
           </span>
           <h1>
-            The best <span className="grad-text">AI-generated videos</span>{" "}
-            trending right now
+            Where AI cinema meets{" "}
+            <span className="grad-text">the art of going viral</span>
           </h1>
-          <p className="lead">
-            A curated feed of viral AI videos, creative tools and prompts. Browse
-            what&apos;s hot, or share your own find in under a minute.
+          <p className="hero-lead">
+            The most-watched AI films and memes, curated daily — and every
+            single one comes with a step-by-step guide to make it yourself,
+            free or pro.
           </p>
           <div className="hero-cta">
-            <Link href="#latest" className="btn btn-primary">
-              Browse trending videos
+            <Link href="#featured" className="btn btn-primary">
+              ▶ Watch the premiere
             </Link>
-            <Link href="/submit" className="btn btn-ghost">
-              Submit a video
+            <Link href="#latest" className="btn btn-ghost">
+              Browse all videos
             </Link>
           </div>
           <div className="hero-stats">
             <div className="hero-stat">
               <strong>{posts.length}</strong>
-              <span>Videos</span>
+              <span>Trending videos</span>
             </div>
             <div className="hero-stat">
               <strong>{tags.length}</strong>
               <span>Categories</span>
             </div>
             <div className="hero-stat">
-              <strong>100%</strong>
-              <span>Free to read</span>
+              <strong>{posts.length}</strong>
+              <span>Free + pro guides</span>
             </div>
           </div>
         </div>
       </section>
 
+      {featured && featuredYoutubeId && featuredGuide && (
+        <section className="section" id="featured" style={{ paddingBottom: 16 }}>
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">Featured premiere</div>
+                <h2>Watch it. Then make it.</h2>
+                <p>
+                  Hit the gold <strong>Steps</strong> button under the video to
+                  open the complete guide — the free route and the pro route.
+                </p>
+              </div>
+              <Link href={`/post/${featured.slug}`} className="read-link">
+                Open full breakdown →
+              </Link>
+            </div>
+
+            <div className="featured-frame">
+              <div className="featured-video">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${featuredYoutubeId}`}
+                  title={featured.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+
+              <StepsGuide
+                title={featured.title}
+                freeSteps={featuredGuide.free}
+                paidSteps={featuredGuide.paid}
+                tools={resolveTools(featuredGuide.tools)}
+              />
+
+              <div className="featured-copy">
+                <div>
+                  {featured.tags.length > 0 && (
+                    <div className="card-tags">
+                      {featured.tags.map((tag) => (
+                        <Link
+                          key={tag}
+                          href={`/tag/${encodeURIComponent(tag)}`}
+                          className="tag"
+                        >
+                          #{tag}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                  <h3>
+                    <Link href={`/post/${featured.slug}`}>
+                      {featured.title}
+                    </Link>
+                  </h3>
+                  <p>{featured.description}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       <div className="container">
         <AdSlot minHeight={90} />
       </div>
 
-      <section className="section" id="latest">
+      <section className="section" id="latest" style={{ paddingTop: 36 }}>
         <div className="container">
           {!configured && (
             <div className="alert alert-error" style={{ marginBottom: 24 }}>
@@ -76,20 +173,22 @@ export default async function HomePage() {
             <div>
               <div className="eyebrow">Fresh finds</div>
               <h2>Latest trending AI videos</h2>
-              <p>Hand-picked by the community. New posts appear instantly.</p>
+              <p>
+                Hand-picked and community-submitted. Every post opens with the
+                video and its complete making-of guide.
+              </p>
             </div>
-            {tags.length > 0 && (
-              <Link href="/categories" className="read-link">
-                All categories →
-              </Link>
-            )}
+            <Link href="/categories" className="read-link">
+              All categories →
+            </Link>
           </div>
 
           {posts.length === 0 ? (
             <div className="empty">
               <h3>No videos yet</h3>
               <p>
-                Be the first to share an AI video that&apos;s trending right now.
+                Be the first to share an AI video that&apos;s trending right
+                now.
               </p>
               <Link href="/submit" className="btn btn-primary">
                 Submit the first video
@@ -97,7 +196,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="grid-posts">
-              {posts.map((post, i) => (
+              {posts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
             </div>
@@ -113,9 +212,12 @@ export default async function HomePage() {
                 <div className="eyebrow">Explore</div>
                 <h2>Browse by category</h2>
               </div>
+              <Link href="/categories" className="read-link">
+                View all →
+              </Link>
             </div>
             <div className="chips">
-              {tags.slice(0, 14).map((tag) => (
+              {tags.slice(0, 16).map((tag) => (
                 <Link
                   key={tag.name}
                   href={`/tag/${encodeURIComponent(tag.name)}`}
@@ -132,16 +234,23 @@ export default async function HomePage() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="watch-card">
-            <div>
-              <h3>Found a trending AI video?</h3>
-              <p>
-                Share it with the community in under a minute — no account needed.
-              </p>
+          <div className="cta-band">
+            <div className="eyebrow" style={{ justifyContent: "center" }}>
+              Join the swarm
             </div>
-            <Link href="/submit" className="btn btn-primary">
-              Submit a video
-            </Link>
+            <h2>Found a trending AI video?</h2>
+            <p>
+              Share it with the community in under a minute — no account
+              needed. We&apos;ll pair it with a free and pro step-by-step guide.
+            </p>
+            <div className="hero-cta">
+              <Link href="/submit" className="btn btn-primary">
+                Submit a video
+              </Link>
+              <Link href="/tools" className="btn btn-ghost">
+                Explore AI tools
+              </Link>
+            </div>
           </div>
         </div>
       </section>

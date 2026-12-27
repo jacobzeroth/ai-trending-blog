@@ -11,13 +11,20 @@ export default function PrivacyPage() {
       <div className="page-head" style={{ paddingTop: 8 }}>
         <div className="eyebrow">Legal</div>
         <h1>Privacy Policy</h1>
-        <p>Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+        <p>
+          Last updated:{" "}
+          {new Date().toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </p>
       </div>
 
       <div className="prose" style={{ marginTop: 16 }}>
         <p>
-          This Privacy Policy explains how AI TrendBlog (&quot;we&quot;, &quot;us&quot;)
-          handles information when you visit this website.
+          This Privacy Policy explains how AI TrendBlog (&quot;we&quot;,
+          &quot;us&quot;) handles information when you visit this website.
         </p>
 
         <h2>Information we collect</h2>
@@ -38,7 +45,6 @@ export default function PrivacyPage() {
             href="https://policies.google.com/technologies/partner-sites"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "var(--accent)" }}
           >
             Google&apos;s Privacy &amp; Terms
           </a>
@@ -50,11 +56,16 @@ export default function PrivacyPage() {
             href="https://adssettings.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "var(--accent)" }}
           >
             Google Ads Settings
           </a>
           .
+        </p>
+
+        <h2>Referral links</h2>
+        <p>
+          Some links to AI tools may be referral or affiliate links. If you sign
+          up through them, we may earn a commission at no extra cost to you.
         </p>
 
         <h2>Third-party links</h2>
