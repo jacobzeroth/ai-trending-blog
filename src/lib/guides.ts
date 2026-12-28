@@ -2,21 +2,21 @@ import type { Guide } from "./guide-types";
 
 // Per-post making-of guides for the curated trending AI videos.
 // Each entry lives in its own file under ./guide-entries/<slug>.ts.
-import ageOfBeyond from "./guide-entries/age-of-beyond-ai-sci-fi-short";
-import aiChristmasRomcom from "./guide-entries/ai-christmas-romcom-boyfriend-at-door-reel";
-import aiMiniatureMiami from "./guide-entries/ai-miniature-miami-wave-higgsfield-reel";
-import brainrotRap from "./guide-entries/brainrot-rap-party-tunes-ai-music-video";
-import dreaminaKittens from "./guide-entries/dreamina-ai-kittens-park-photoshoot-reel";
-import forgottenSoldier from "./guide-entries/forgotten-soldier-ai-action-movie";
-import godsDontGiveGifts from "./guide-entries/gods-dont-give-gifts-ai-film-trailer";
-import grannySpills from "./guide-entries/granny-spills-decompress-ai-grandma-reel";
-import liveActionDragonBallZ from "./guide-entries/live-action-dragon-ball-z-ai-selfie-reel";
-import papasito from "./guide-entries/papasito-ai-cartoon-dad-and-toddler";
-import portalDoor from "./guide-entries/portal-door-fantasy-world-seedance-reel";
-import sheruLovesTara from "./guide-entries/sheru-loves-tara-ai-lion-love-story";
-import soraDanielTiger from "./guide-entries/sora-2-daniel-tiger-ai-meme-short";
-import valhallaCalling from "./guide-entries/valhalla-calling-ragal-ironbull-ai-music-video";
-import worldCup2026 from "./guide-entries/world-cup-2026-ai-football-movie";
+import aizenYhwach from "./guide-entries/aizen-vs-yhwach-ai-bleach-fight";
+import benViltrum from "./guide-entries/ben-10-vs-viltrum-ai-anime-crossover";
+import broFisherman from "./guide-entries/bro-fisherman-ai-cat-reel";
+import brolyCell from "./guide-entries/broly-vs-perfect-cell-ai-dbz-fight";
+import dadFirstBite from "./guide-entries/dad-gets-first-bite-ai-higgsfield-reel";
+import higgsfieldMcp from "./guide-entries/higgsfield-mcp-3-0-ai-film-reel";
+import kittensHero from "./guide-entries/little-kittens-hero-ai-reel";
+import marriageSingle from "./guide-entries/marriage-or-single-life-ai-higgsfield-reel";
+import opusRace from "./guide-entries/opus-5-6-blender-ai-game-race-reel";
+import painMuzan from "./guide-entries/pain-vs-muzan-ai-anime-fight";
+import runwayHappywan from "./guide-entries/runway-happywan-new-year-ai-reel";
+import sfVsMk from "./guide-entries/street-fighter-vs-mortal-kombat-ai-short";
+import theFall from "./guide-entries/the-fall-2026-ai-sci-fi-short-film";
+import yujiroSaitama from "./guide-entries/yujiro-vs-saitama-ai-fan-animation";
+import zoroKaiju from "./guide-entries/zoro-vs-kaiju-no-8-ai-fan-animation";
 
 export type { Guide };
 
@@ -26,21 +26,21 @@ export type { Guide };
  * so the guides live in code and are merged with any DB values that exist.
  */
 export const GUIDES: Record<string, Guide> = {
-  "age-of-beyond-ai-sci-fi-short": ageOfBeyond,
-  "ai-christmas-romcom-boyfriend-at-door-reel": aiChristmasRomcom,
-  "ai-miniature-miami-wave-higgsfield-reel": aiMiniatureMiami,
-  "brainrot-rap-party-tunes-ai-music-video": brainrotRap,
-  "dreamina-ai-kittens-park-photoshoot-reel": dreaminaKittens,
-  "forgotten-soldier-ai-action-movie": forgottenSoldier,
-  "gods-dont-give-gifts-ai-film-trailer": godsDontGiveGifts,
-  "granny-spills-decompress-ai-grandma-reel": grannySpills,
-  "live-action-dragon-ball-z-ai-selfie-reel": liveActionDragonBallZ,
-  "papasito-ai-cartoon-dad-and-toddler": papasito,
-  "portal-door-fantasy-world-seedance-reel": portalDoor,
-  "sheru-loves-tara-ai-lion-love-story": sheruLovesTara,
-  "sora-2-daniel-tiger-ai-meme-short": soraDanielTiger,
-  "valhalla-calling-ragal-ironbull-ai-music-video": valhallaCalling,
-  "world-cup-2026-ai-football-movie": worldCup2026,
+  "aizen-vs-yhwach-ai-bleach-fight": aizenYhwach,
+  "ben-10-vs-viltrum-ai-anime-crossover": benViltrum,
+  "bro-fisherman-ai-cat-reel": broFisherman,
+  "broly-vs-perfect-cell-ai-dbz-fight": brolyCell,
+  "dad-gets-first-bite-ai-higgsfield-reel": dadFirstBite,
+  "higgsfield-mcp-3-0-ai-film-reel": higgsfieldMcp,
+  "little-kittens-hero-ai-reel": kittensHero,
+  "marriage-or-single-life-ai-higgsfield-reel": marriageSingle,
+  "opus-5-6-blender-ai-game-race-reel": opusRace,
+  "pain-vs-muzan-ai-anime-fight": painMuzan,
+  "runway-happywan-new-year-ai-reel": runwayHappywan,
+  "street-fighter-vs-mortal-kombat-ai-short": sfVsMk,
+  "the-fall-2026-ai-sci-fi-short-film": theFall,
+  "yujiro-vs-saitama-ai-fan-animation": yujiroSaitama,
+  "zoro-vs-kaiju-no-8-ai-fan-animation": zoroKaiju,
 };
 
 const GENERIC_FREE = [

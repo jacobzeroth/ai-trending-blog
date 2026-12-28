@@ -11,7 +11,7 @@ import { getYouTubeId } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-const FEATURED_SLUG = "world-cup-2026-ai-football-movie";
+const FEATURED_SLUG = "yujiro-vs-saitama-ai-fan-animation";
 
 export default async function HomePage() {
   const [posts, tags] = await Promise.all([getPosts(), getTagsWithCounts()]);
